@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Live Market Panel</title>
+  <style>
+    :root { --gap: 12px; --radius: 14px; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans KR", sans-serif; background:#fff; }
+    .wrap { padding: 14px; max-width: 1200px; margin: 0 auto; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: var(--gap);
+    }
+    .card {
+      border: 1px solid #eaeaea;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #fff;
+      min-height: 140px;
+    }
+    .title {
+      padding: 10px 12px;
+      font-weight: 700;
+      font-size: 13px;
+      border-bottom: 1px solid #f0f0f0;
+      background: #fafafa;
+    }
+    .content { padding: 10px 12px; }
+    .col-4 { grid-column: span 4; }
+    .col-6 { grid-column: span 6; }
+    .col-12 { grid-column: span 12; }
+
+    @media (max-width: 900px) {
+      .col-4, .col-6 { grid-column: span 12; }
+    }
+    iframe { width: 100%; height: 220px; border: 0; }
+    .mini iframe { height: 180px; }
+    .tall iframe { height: 420px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="grid">
+
+      <!-- Ticker Tape (대체: 노션에서 종종 막히면 아래를 삭제하고 심볼 오버뷰만 써도 됨) -->
+      <div class="card col-12">
+        <div class="title">Ticker Tape</div>
+        <div class="content">
+          <iframe
+            src="https://s.tradingview.com/embed-widget/ticker-tape/?locale=kr#%7B%22symbols%22%3A%5B%7B%22proName%22%3A%22CBOE%3AVIX%22%2C%22title%22%3A%22VIX%22%7D%2C%7B%22proName%22%3A%22FOREXCOM%3AUSDKRW%22%2C%22title%22%3A%22USD%2FKRW%22%7D%2C%7B%22proName%22%3A%22SP%3ASPX%22%2C%22title%22%3A%22S%26P500%22%7D%2C%7B%22proName%22%3A%22AMEX%3ASPY%22%2C%22title%22%3A%22SPY%22%7D%2C%7B%22proName%22%3A%22NASDAQ%3AQQQ%22%2C%22title%22%3A%22QQQ%22%7D%2C%7B%22proName%22%3A%22NASDAQ%3ATLT%22%2C%22title%22%3A%22TLT%22%7D%2C%7B%22proName%22%3A%22AMEX%3AGLD%22%2C%22title%22%3A%22GLD%22%7D%5D%2C%22showSymbolLogo%22%3Atrue%2C%22colorTheme%22%3A%22light%22%2C%22isTransparent%22%3Afalse%2C%22displayMode%22%3A%22adaptive%22%2C%22largeChartUrl%22%3A%22%22%7D">
+          </iframe>
+        </div>
+      </div>
+
+      <!-- Mini Cards -->
+      <div class="card col-4 mini">
+        <div class="title">VIX</div>
+        <div class="content">
+          <iframe src="https://s.tradingview.com/widgetembed/?symbol=CBOE%3AVIX&interval=D&hidesidetoolbar=1&symboledit=1&saveimage=0&toolbarbg=f1f3f6&studies=%5B%5D&hideideas=1&theme=light"></iframe>
+        </div>
+      </div>
+
+      <div class="card col-4 mini">
+        <div class="title">USD/KRW</div>
+        <div class="content">
+          <iframe src="https://s.tradingview.com/widgetembed/?symbol=FOREXCOM%3AUSDKRW&interval=D&hidesidetoolbar=1&symboledit=1&saveimage=0&toolbarbg=f1f3f6&studies=%5B%5D&hideideas=1&theme=light"></iframe>
+        </div>
+      </div>
+
+      <div class="card col-4 mini">
+        <div class="title">S&P500</div>
+        <div class="content">
+          <iframe src="https://s.tradingview.com/widgetembed/?symbol=SP%3ASPX&interval=D&hidesidetoolbar=1&symboledit=1&saveimage=0&toolbarbg=f1f3f6&studies=%5B%5D&hideideas=1&theme=light"></iframe>
+        </div>
+      </div>
+
+      <!-- Bigger charts -->
+      <div class="card col-6 tall">
+        <div class="title">QQQ</div>
+        <div class="content">
+          <iframe src="https://s.tradingview.com/widgetembed/?symbol=NASDAQ%3AQQQ&interval=D&hidesidetoolbar=0&symboledit=1&saveimage=0&toolbarbg=f1f3f6&hideideas=1&theme=light"></iframe>
+        </div>
+      </div>
+
+      <div class="card col-6 tall">
+        <div class="title">TLT</div>
+        <div class="content">
+          <iframe src="https://s.tradingview.com/widgetembed/?symbol=NASDAQ%3ATLT&interval=D&hidesidetoolbar=0&symboledit=1&saveimage=0&toolbarbg=f1f3f6&hideideas=1&theme=light"></iframe>
+        </div>
+      </div>
+
+      <div class="card col-12 tall">
+        <div class="title">Heatmap (선택)</div>
+        <div class="content">
+          <iframe src="https://www.tradingview.com/heatmap/stock/?color=change&dataset=SPX500&group=sector&size=market_cap_basic"></iframe>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>
